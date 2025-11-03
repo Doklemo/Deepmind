@@ -930,6 +930,19 @@ form a {
   font-weight: 200;
 }
 
+.hamburger-icon {
+  display: none; /* Hidden on desktop */
+  color: #9aa0a6;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 100%;
+  line-height: 0; /* Aligns icons perfectly */
+}
+
+.hamburger-icon:hover {
+  background-color: #212123;
+}
+
 @media only screen and (max-width: 1200px) {
   header {
     padding: 1rem 2rem;
@@ -1037,13 +1050,45 @@ form a {
     flex-direction: column;
     row-gap: 1.5rem;
     padding: 1rem 1.5rem;
+    position: relative;
   }
+
+  header.active {
+    background-color: #060606;
+    z-index: 101;
+  }
+
   .logo-and-navmenu-container {
     column-gap: 2rem;
+    width: 100%; /* Make it full width */
+    justify-content: space-between; /* Pushes logo and hamburger apart */
+    align-items: center;
   }
+
   .navmenu-container {
-    display: none;
+    display: flex; /* Change from none to flex */
+    flex-direction: column; /* Stack the links */
+    position: absolute; /* Take it out of flow */
+    top: 100%; /* Position it right below the header's bottom edge */
+    left: 0;
+    width: 100%;
+    background-color: #060606;
+    border-bottom: 1px solid #232323;
+    padding: 1rem 1.5rem 2rem 1.5rem; /* Added padding for space */
+    row-gap: 1.5rem;
+    transform: translateY(-150%);
+    transition: transform 0.3s ease-in-out;
+    z-index: 100;
   }
+
+  .navmenu-container.active {
+    transform: translateY(0);
+  }
+
+  .hamburger-icon {
+    display: block;
+  }
+
   .CTA-and-search-container {
     column-gap: 1rem;
     flex-wrap: wrap;
