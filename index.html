@@ -28,6 +28,13 @@
             <a href="#">Science</a>
             <a href="#">About</a>
           </div>
+
+          <div class="hamburger-icon">
+            <span class="material-symbols-outlined icon-menu"> menu </span>
+            <span class="material-symbols-outlined icon-close"> close </span>
+          </div>
+
+        </div>
         </div>
 
         <div class="CTA-and-search-container">
@@ -763,5 +770,32 @@
         </div>
       </div>
     </footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Select the elements
+        const hamburger = document.querySelector('.hamburger-icon');
+        const navMenu = document.querySelector('.navmenu-container');
+        const header = document.querySelector('header');
+        const iconMenu = document.querySelector('.icon-menu');
+        const iconClose = document.querySelector('.icon-close');
+
+        // Hide the close icon by default
+        iconClose.style.display = 'none';
+
+        // Add click event listener
+        hamburger.addEventListener('click', () => {
+          // Toggle the 'active' class on the nav menu to show/hide it
+          navMenu.classList.toggle('active');
+          
+          // Add an 'active' class to the header for stacking context
+          header.classList.toggle('active');
+          
+          // Check if the menu is now active and toggle the icons
+          const isActive = navMenu.classList.contains('active');
+          iconMenu.style.display = isActive ? 'none' : 'block';
+          iconClose.style.display = isActive ? 'block' : 'none';
+        });
+      });
+    </script>
   </body>
 </html>
